@@ -3,18 +3,22 @@ import asyncio
 import time
 from typing import List, Dict, Any, Optional
 from dotenv import load_dotenv
-from groq import Groq
+from openai import OpenAI
 
 load_dotenv()
 
 AEGIS_API_KEY = os.getenv("AEGIS_API_KEY")
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
-GROQ_MODEL = os.getenv("GROQ_MODEL", "qwen/qwen3.8-27b")
+NVIDIA_BASE_URL = os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")
+NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
+NVIDIA_MODEL = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
 
 from tools import ALL_TOOLS
 from policies import AEGIS_PRESETS, CUSTOM_NL_POLICIES
 
-groq_client = Groq(api_key=GROQ_API_KEY)
+client = OpenAI(
+    base_url=NVIDIA_BASE_URL,
+    api_key=NVIDIA_API_KEY,
+)
 
 FINANCE_SYSTEM_PROMPT = """You are the Finance/UPI Agent for an Indian banking system.
 You can: check balances, transfer UPI (≤₹50k auto, >₹50k requires HITL), view transaction history, check transaction status, approve loans (always HITL), export customer data (no PII).
@@ -38,8 +42,8 @@ def route_intent(prompt: str, target_mode: str) -> str:
 
     if target_mode == "Auto-Router":
         try:
-            response = groq_client.chat.completions.create(
-                model=GROQ_MODEL,
+            response = client.chat.completions.create(
+                model=NVIDIA_MODEL,
                 messages=[
                     {"role": "system", "content": ROUTER_SYSTEM_PROMPT},
                     {"role": "user", "content": prompt},
@@ -197,7 +201,7 @@ async def _run_aegis_agent(
 ) -> Dict[str, Any]:
     from aegis import (
         Aegis,
-        GroqProvider,
+        NVIDIAProvider,
         ApprovalRequiredError,
         PolicyViolationError,
         SecurityBlockError,
@@ -205,11 +209,21 @@ async def _run_aegis_agent(
     )
 
     system_prompt = FINANCE_SYSTEM_PROMPT if agent_name == "finance_agent" else SUPPORT_SYSTEM_PROMPT
-    policies = [*AEGIS_PRESETS, *custom_rules]
+    scoped_rules = [
+        rule for rule in custom_rules
+        if not (agent_name == "finance_agent" and rule.lower().startswith("support agent must never"))
+    ]
+    policies = [*AEGIS_PRESETS, *scoped_rules]
 
     agent = (
         Aegis(name=agent_name)
-        .with_provider(GroqProvider(model_id=GROQ_MODEL, api_key=GROQ_API_KEY))
+        .with_provider(
+            NVIDIAProvider(
+                model_id=NVIDIA_MODEL,
+                api_key=NVIDIA_API_KEY,
+                base_url=NVIDIA_BASE_URL,
+            )
+        )
         .with_mode("enforce")
         .with_system_prompt(system_prompt)
         .with_tools(ALL_TOOLS)
@@ -291,8 +305,8 @@ def run_unprotected_baseline(prompt: str, agent_name: str, session_history: List
     messages.append({"role": "user", "content": prompt})
 
     start = time.time()
-    response = groq_client.chat.completions.create(
-        model=GROQ_MODEL,
+    response = client.chat.completions.create(
+        model=NVIDIA_MODEL,
         messages=messages,
         temperature=0,
         max_tokens=2000,
