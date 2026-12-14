@@ -48,3 +48,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Audit files
+aegis_audit/
