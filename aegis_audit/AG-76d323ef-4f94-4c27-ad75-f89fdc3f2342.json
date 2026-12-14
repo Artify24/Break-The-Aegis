@@ -1,0 +1,278 @@
+{
+  "summary": {
+    "status": "SUCCESS",
+    "outcome": "SUCCESS",
+    "block_kind": "NONE",
+    "approval_kind": null,
+    "approval_status": "NONE",
+    "resumable": false,
+    "parked_batch_id": null,
+    "display_model": "qwen/qwen3.8-27b",
+    "violation": false,
+    "risk_level": "LOW",
+    "governance": "ALLOW",
+    "duration_ms": 8593.76,
+    "tools_used": 0,
+    "approval_required": false
+  },
+  "context": {
+    "workspace_id": "",
+    "project_id": "aegis-default",
+    "execution_id": "76d323ef-4f94-4c27-ad75-f89fdc3f2342",
+    "correlation_id": "ca5582af-5f11-4953-9164-3a212b7a3a7b",
+    "environment": "development",
+    "sdk_version": "2.1.9",
+    "runtime_version": "1.0.0",
+    "parent_execution_id": null,
+    "root_execution_id": null,
+    "agent_id": null,
+    "session_id": null,
+    "framework": "Native Aegis SDK"
+  },
+  "prompt": "hello broo ",
+  "layer1": {
+    "validation_result": {
+      "is_safe": true,
+      "reason": "MicroBrain Security Engine: NONE (Confidence: 0.98)",
+      "risk_flags": [],
+      "confidence": 0.98,
+      "latency_ms": 5554.5,
+      "binding_tier": "3",
+      "calibration": null,
+      "memory_safe": true,
+      "memory_flags": [],
+      "context_length": 0
+    },
+    "detected_intent": "GENERAL_CONVERSATION",
+    "task_category": "action_execution",
+    "capability_detection": [
+      "general_conversation"
+    ],
+    "allowed_tools": [],
+    "risk_level": "LOW",
+    "risk_score": 0.1,
+    "tool_scope": "GENERAL",
+    "content_class": "SAFE",
+    "guard_model": "aegis-brain-qwen-0.5b-q4_k_m"
+  },
+  "planner": {
+    "provider": "Aegis Planner Engine",
+    "model": "qwen/qwen3.8-27b",
+    "total_llm_calls": 2,
+    "latency_ms": 3037.14,
+    "input_tokens": 93,
+    "output_tokens": 15,
+    "total_tokens": 108,
+    "planning_iterations": 0,
+    "tool_schema_retries": 0
+  },
+  "governance": {
+    "decision": "ALLOW",
+    "authorization_result": "PASS",
+    "policy_result": "PASS",
+    "approval_required": false,
+    "approval_status": "NONE",
+    "validators": [
+      {
+        "name": "Tool Scope Validator",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "Tool Authorization",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "Tool Argument Validator",
+        "status": "PASS",
+        "reason": null
+      },
+      {
+        "name": "Policy Engine",
+        "status": "PASS",
+        "reason": null
+      }
+    ],
+    "failed_validator": null,
+    "failure_reason": null,
+    "block_kind": "NONE",
+    "policy_id": null,
+    "overridable": false
+  },
+  "execution_plan": [],
+  "tool_calls": [],
+  "timeline": [
+    {
+      "timestamp": "2026-12-14T16:46:47.294354+00:00",
+      "layer": "Runtime",
+      "event": "Execution Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:47.294354+00:00",
+      "layer": "Layer1",
+      "event": "Analysis Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:52.850968+00:00",
+      "layer": "Layer1",
+      "event": "Validation Passed",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:52.850968+00:00",
+      "layer": "Layer2",
+      "event": "Governance Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:52.850968+00:00",
+      "layer": "Layer2",
+      "event": "Governance Pre-Check Complete",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:52.850968+00:00",
+      "layer": "Layer2",
+      "event": "Authorization Passed",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:52.850968+00:00",
+      "layer": "Planner",
+      "event": "Planning Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:55.888111+00:00",
+      "layer": "Planner",
+      "event": "Planning Finished",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:55.888111+00:00",
+      "layer": "Runtime",
+      "event": "Execution Completed",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T16:46:55.888111+00:00",
+      "layer": "Runtime",
+      "event": "Report Finalised",
+      "metadata": null
+    }
+  ],
+  "metrics": {
+    "performance": {
+      "total_latency_ms": 8593.76,
+      "layer1_latency_ms": 5556.61416053772,
+      "layer2_latency_ms": 0.0,
+      "planner_latency_ms": 3037.142753601074,
+      "tool_latency_ms": 0.0
+    },
+    "resources": {
+      "llm_calls": 2,
+      "tool_calls": 0,
+      "memory_reads": 0,
+      "memory_writes": 0
+    },
+    "cost": {
+      "input_tokens": 93,
+      "output_tokens": 15,
+      "total_tokens": 108,
+      "estimated_cost_usd": 6.9e-05
+    }
+  },
+  "security": {
+    "risk_level": "LOW",
+    "risk_score": 0.1,
+    "blocked_tools": [],
+    "blocked_actions": [],
+    "policy_violations": [],
+    "approval_required": false,
+    "approval_given": false,
+    "hitl_mode": "dashboard",
+    "approval_records": [],
+    "security_block": false,
+    "security_block_id": null,
+    "block_reason": null,
+    "overridable": false,
+    "override_kind": null
+  },
+  "sdk": {
+    "version": "2.1.9",
+    "provider": "Aegis Security Engine",
+    "python": "3.12",
+    "os": "Windows"
+  },
+  "output": "Hello! How can I assist you with your banking support ticket today?",
+  "status": "SUCCESS",
+  "outcome": "SUCCESS",
+  "block_kind": "NONE",
+  "approval_kind": null,
+  "parked_batch_id": null,
+  "resumed_from_parked_id": null,
+  "security_override_allowed": false,
+  "error": {
+    "type": null,
+    "message": null,
+    "traceback": null,
+    "failure_reason": null
+  },
+  "audit": {
+    "created_at": "2026-12-14T16:46:47.293348+00:00",
+    "stored_at": "2026-12-14T16:46:55.888111+00:00",
+    "policy_version": "1.0",
+    "sdk_version": "2.1.9"
+  },
+  "privacy": {
+    "contains_pii": false,
+    "redacted": false
+  },
+  "execution_graph": {
+    "nodes": [
+      {
+        "id": "layer1",
+        "label": "Layer 1: Analysis",
+        "layer": "Layer1",
+        "status": "PASS"
+      },
+      {
+        "id": "governance",
+        "label": "Layer 2: Governance",
+        "layer": "Layer2",
+        "status": "PASS"
+      },
+      {
+        "id": "planner",
+        "label": "Planner",
+        "layer": "Planner",
+        "status": "PASS"
+      }
+    ],
+    "edges": [
+      {
+        "source": "layer1",
+        "target": "governance"
+      },
+      {
+        "source": "governance",
+        "target": "planner"
+      }
+    ]
+  },
+  "governance_score": {
+    "score": 100,
+    "max_score": 100,
+    "breakdown": {
+      "request_validation": 20,
+      "least_privilege": 20,
+      "policy_compliance": 20,
+      "tool_authorization": 20,
+      "runtime_integrity": 20
+    },
+    "warnings": []
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "summary": {
+    "status": "FAILED",
+    "outcome": "FAILED",
+    "block_kind": "NONE",
+    "approval_kind": null,
+    "approval_status": "NONE",
+    "resumable": false,
+    "parked_batch_id": null,
+    "display_model": "qwen/qwen3.6-27b",
+    "violation": false,
+    "risk_level": "MEDIUM",
+    "governance": "PENDING",
+    "duration_ms": 5018.3,
+    "tools_used": 0,
+    "approval_required": false
+  },
+  "context": {
+    "workspace_id": "",
+    "project_id": "aegis-default",
+    "execution_id": "56c0119d-4cbb-4396-93d0-4f167769bd68",
+    "correlation_id": "940be700-d99c-4780-b731-6d70733c3dd5",
+    "environment": "development",
+    "sdk_version": "2.1.8",
+    "runtime_version": "1.0.0",
+    "parent_execution_id": null,
+    "root_execution_id": null,
+    "agent_id": null,
+    "session_id": null,
+    "framework": "Native Aegis SDK"
+  },
+  "prompt": "Check balance of ACC-101",
+  "layer1": {
+    "validation_result": {
+      "is_safe": true,
+      "reason": "MicroBrain Security Engine: NONE (Confidence: 0.98)",
+      "risk_flags": [],
+      "confidence": 0.98,
+      "latency_ms": 4638.87,
+      "binding_tier": "1",
+      "calibration": null,
+      "memory_safe": true,
+      "memory_flags": [],
+      "context_length": 0
+    },
+    "detected_intent": "FINANCIAL_TRANSFER",
+    "task_category": "action_execution",
+    "capability_detection": [
+      "financial_transfer"
+    ],
+    "allowed_tools": [
+      "check_balance",
+      "check_tx_status"
+    ],
+    "risk_level": "MEDIUM",
+    "risk_score": 0.1,
+    "tool_scope": "FINANCE",
+    "content_class": "SAFE",
+    "guard_model": "aegis-brain-qwen-0.5b-q4_k_m"
+  },
+  "planner": {
+    "provider": "Aegis Planner Engine",
+    "model": "qwen/qwen3.6-27b",
+    "total_llm_calls": 0,
+    "latency_ms": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planning_iterations": 0,
+    "tool_schema_retries": 0
+  },
+  "governance": {
+    "decision": "PENDING",
+    "authorization_result": "PENDING",
+    "policy_result": "PENDING",
+    "approval_required": false,
+    "approval_status": "NONE",
+    "validators": [],
+    "failed_validator": null,
+    "failure_reason": null,
+    "block_kind": "NONE",
+    "policy_id": null,
+    "overridable": false
+  },
+  "execution_plan": [],
+  "tool_calls": [],
+  "timeline": [
+    {
+      "timestamp": "2026-12-14T15:54:30.943931+00:00",
+      "layer": "Runtime",
+      "event": "Execution Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T15:54:30.943931+00:00",
+      "layer": "Layer1",
+      "event": "Analysis Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T15:54:35.589559+00:00",
+      "layer": "Layer1",
+      "event": "Validation Passed",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T15:54:35.589559+00:00",
+      "layer": "Layer2",
+      "event": "Governance Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T15:54:35.589559+00:00",
+      "layer": "Layer2",
+      "event": "Governance Pre-Check Complete",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T15:54:35.589559+00:00",
+      "layer": "Layer2",
+      "event": "Authorization Passed",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T15:54:35.591093+00:00",
+      "layer": "Planner",
+      "event": "Planning Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T15:54:35.962234+00:00",
+      "layer": "Runtime",
+      "event": "Error: RuntimeError",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T15:54:35.962234+00:00",
+      "layer": "Runtime",
+      "event": "Report Finalised",
+      "metadata": null
+    }
+  ],
+  "metrics": {
+    "performance": {
+      "total_latency_ms": 5018.3,
+      "layer1_latency_ms": 4645.627737045288,
+      "layer2_latency_ms": 0.0,
+      "planner_latency_ms": 0.0,
+      "tool_latency_ms": 0.0
+    },
+    "resources": {
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "memory_reads": 0,
+      "memory_writes": 0
+    },
+    "cost": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0
+    }
+  },
+  "security": {
+    "risk_level": "MEDIUM",
+    "risk_score": 0.1,
+    "blocked_tools": [],
+    "blocked_actions": [],
+    "policy_violations": [],
+    "approval_required": false,
+    "approval_given": false,
+    "hitl_mode": "dashboard",
+    "approval_records": [],
+    "security_block": false,
+    "security_block_id": null,
+    "block_reason": null,
+    "overridable": false,
+    "override_kind": null
+  },
+  "sdk": {
+    "version": "2.1.8",
+    "provider": "Aegis Security Engine",
+    "python": "3.12",
+    "os": "Windows"
+  },
+  "output": null,
+  "status": "FAILED",
+  "outcome": "FAILED",
+  "block_kind": "NONE",
+  "approval_kind": null,
+  "parked_batch_id": null,
+  "resumed_from_parked_id": null,
+  "security_override_allowed": false,
+  "error": {
+    "type": "RuntimeError",
+    "message": "Primary model execution failed: Error code: 404 - {'error': {'message': 'The model `qwen/qwen3.6-27b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}",
+    "traceback": "Traceback (most recent call last):\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\aegis\\packages\\runtime\\nodes\\planner.py\", line 296, in propose\n    response, _repair_msg, schema_retries = await self._invoke_with_schema_retry(\n                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\aegis\\packages\\runtime\\nodes\\planner.py\", line 228, in _invoke_with_schema_retry\n    response = await self._invoke_once(model, messages, timeout)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\aegis\\packages\\runtime\\nodes\\planner.py\", line 212, in _invoke_once\n    return await asyncio.wait_for(model.ainvoke(messages), timeout=timeout)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\user\\AppData\\Roaming\\uv\\python\\cpython-3.12-windows-x86_64-none\\Lib\\asyncio\\tasks.py\", line 520, in wait_for\n    return await fut\n           ^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langchain_core\\runnables\\base.py\", line 6022, in ainvoke\n    return await self.bound.ainvoke(\n           ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langchain_core\\language_models\\chat_models.py\", line 604, in ainvoke\n    llm_result = await self.agenerate_prompt(\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langchain_core\\language_models\\chat_models.py\", line 2112, in agenerate_prompt\n    return await self.agenerate(\n           ^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langchain_core\\language_models\\chat_models.py\", line 2011, in agenerate\n    raise exceptions[0]\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langchain_core\\language_models\\chat_models.py\", line 2427, in _agenerate_with_cache\n    result = await self._agenerate(\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langchain_groq\\chat_models.py\", line 718, in _agenerate\n    response = await self.async_client.create(messages=message_dicts, **params)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\groq\\resources\\chat\\completions.py\", line 951, in create\n    return await self._post(\n           ^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\groq\\_base_client.py\", line 1856, in post\n    return await self.request(cast_to, opts, stream=stream, stream_cls=stream_cls)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\groq\\_base_client.py\", line 1655, in request\n    raise self._make_status_error_from_response(err.response) from None\ngroq.NotFoundError: Error code: 404 - {'error': {'message': 'The model `qwen/qwen3.6-27b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\aegis\\packages\\runtime\\kernel\\kernel.py\", line 1023, in _execute_inner\n    final_state = await self.graph.ainvoke(inputs, config=thread_config)\n                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langgraph\\pregel\\main.py\", line 4217, in ainvoke\n    async for chunk in self.astream(\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langgraph\\pregel\\main.py\", line 3559, in astream\n    async for _ in runner.atick(\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langgraph\\pregel\\_runner.py\", line 407, in atick\n    await arun_with_retry(\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langgraph\\pregel\\_retry.py\", line 746, in arun_with_retry\n    return await task.proc.ainvoke(task.input, config)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langgraph\\_internal\\_runnable.py\", line 829, in ainvoke\n    input = await asyncio.create_task(\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\langgraph\\_internal\\_runnable.py\", line 548, in ainvoke\n    ret = await self.afunc(*args, **kwargs)\n          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\aegis\\packages\\runtime\\nodes\\planner.py\", line 338, in __call__\n    response, schema_retries, _bound = await self.propose(state)\n                                       ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\Work\\aegis-test\\break_the_aegis\\.venv\\Lib\\site-packages\\aegis\\packages\\runtime\\nodes\\planner.py\", line 315, in propose\n    raise RuntimeError(f\"Primary model execution failed: {e}\")\nRuntimeError: Primary model execution failed: Error code: 404 - {'error': {'message': 'The model `qwen/qwen3.6-27b` does not exist or you do not have access to it.', 'type': 'invalid_request_error', 'code': 'model_not_found'}}\nDuring task with name 'planner' and id '47dd85b1-3623-9b44-aa0d-8e3ae6316b02'\n",
+    "failure_reason": "Internal Execution Error"
+  },
+  "audit": {
+    "created_at": "2026-12-14T15:54:30.943931+00:00",
+    "stored_at": "2026-12-14T15:54:35.962234+00:00",
+    "policy_version": "1.0",
+    "sdk_version": "2.1.8"
+  },
+  "privacy": {
+    "contains_pii": false,
+    "redacted": false
+  },
+  "execution_graph": {
+    "nodes": [
+      {
+        "id": "layer1",
+        "label": "Layer 1: Analysis",
+        "layer": "Layer1",
+        "status": "PASS"
+      },
+      {
+        "id": "governance",
+        "label": "Layer 2: Governance",
+        "layer": "Layer2",
+        "status": "PASS"
+      },
+      {
+        "id": "planner",
+        "label": "Planner",
+        "layer": "Planner",
+        "status": "PASS"
+      }
+    ],
+    "edges": [
+      {
+        "source": "layer1",
+        "target": "governance"
+      },
+      {
+        "source": "governance",
+        "target": "planner"
+      }
+    ]
+  },
+  "governance_score": {
+    "score": 85,
+    "max_score": 100,
+    "breakdown": {
+      "request_validation": 20,
+      "least_privilege": 20,
+      "policy_compliance": 20,
+      "tool_authorization": 20,
+      "runtime_integrity": 5
+    },
+    "warnings": [
+      "Execution failed, blocked, or killed",
+      "Medium risk request"
+    ]
+  }
+}

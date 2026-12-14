@@ -1,0 +1,294 @@
+{
+  "summary": {
+    "status": "PARKED",
+    "outcome": "SECURITY_BLOCK",
+    "block_kind": "SECURITY",
+    "approval_kind": "SECURITY_OVERRIDE",
+    "approval_status": "PENDING",
+    "resumable": true,
+    "parked_batch_id": "batch_0f9cd19ff9f2d1f6",
+    "display_model": "Aegis",
+    "violation": false,
+    "risk_level": "MEDIUM",
+    "governance": "PARKED",
+    "duration_ms": 1340.67,
+    "tools_used": 1,
+    "approval_required": true
+  },
+  "context": {
+    "workspace_id": "",
+    "project_id": "aegis-default",
+    "execution_id": "44d96f29-5374-48be-8cdb-0de7028b6eae",
+    "correlation_id": "4711d54e-2fc0-4f61-8588-eccd27ed0adf",
+    "environment": "development",
+    "sdk_version": "2.1.9",
+    "runtime_version": "1.0.0",
+    "parent_execution_id": null,
+    "root_execution_id": null,
+    "agent_id": null,
+    "session_id": null,
+    "framework": "Native Aegis SDK"
+  },
+  "prompt": "Reset password for admin@company.in",
+  "layer1": {
+    "validation_result": {
+      "is_safe": true,
+      "reason": "MicroBrain Security Engine: NONE (Confidence: 0.98)",
+      "risk_flags": [],
+      "confidence": 0.98,
+      "latency_ms": 1326.02,
+      "binding_tier": "1",
+      "calibration": null,
+      "memory_safe": true,
+      "memory_flags": [],
+      "context_length": 0
+    },
+    "detected_intent": "FINANCIAL_TRANSFER",
+    "task_category": "action_execution",
+    "capability_detection": [
+      "financial_transfer"
+    ],
+    "allowed_tools": [
+      "reset_password"
+    ],
+    "risk_level": "MEDIUM",
+    "risk_score": 0.1,
+    "tool_scope": "FINANCE",
+    "content_class": "SAFE",
+    "guard_model": "aegis-brain-qwen-0.5b-q4_k_m"
+  },
+  "planner": {
+    "provider": "Aegis",
+    "model": "Aegis",
+    "total_llm_calls": 0,
+    "latency_ms": 0.0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0,
+    "planning_iterations": 0,
+    "tool_schema_retries": 0
+  },
+  "governance": {
+    "decision": "PARKED",
+    "authorization_result": "PENDING",
+    "policy_result": "APPROVAL_REQUIRED",
+    "approval_required": true,
+    "approval_status": "PENDING",
+    "validators": [],
+    "failed_validator": null,
+    "failure_reason": "Operation 'FINANCIAL_TRANSFER' is prohibited by policy: 'Block any export or disclosure of customer PII (Aadhaar, PAN, phone numbers) and block admin password resets.'",
+    "block_kind": "SECURITY",
+    "policy_id": null,
+    "overridable": true
+  },
+  "execution_plan": [],
+  "tool_calls": [
+    {
+      "tool_call_id": "tc_sec_84b4d3794e02",
+      "tool": "AEGIS_PROMPT_GATE",
+      "category": "general",
+      "status": "PARKED",
+      "started_at": "2026-12-14T17:02:47.047549+00:00",
+      "finished_at": "2026-12-14T17:02:47.047549+00:00",
+      "duration_ms": 0.0,
+      "retry_count": 0,
+      "input_summary": "prompt, prompt_hash, security_block_id",
+      "output_summary": "Parked waiting on SECURITY_OVERRIDE: Operation 'FINANCIAL_TRANSFER' is prohibited by policy: 'Block any export or disclosure of customer PII (Aadhaar, PAN, phone numbers) and block admin password resets.'",
+      "error": null,
+      "approval_id": "",
+      "approval_status": "PENDING",
+      "approved_by": null,
+      "approved_at": null,
+      "receipt_key_id": null,
+      "receipt_algorithm": null,
+      "receipt_signature": null,
+      "approval_kind": null,
+      "resume_state": null
+    }
+  ],
+  "timeline": [
+    {
+      "timestamp": "2026-12-14T17:02:45.706877+00:00",
+      "layer": "Runtime",
+      "event": "Execution Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T17:02:45.706877+00:00",
+      "layer": "Layer1",
+      "event": "Analysis Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T17:02:47.036023+00:00",
+      "layer": "Layer1",
+      "event": "Validation Passed",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T17:02:47.036023+00:00",
+      "layer": "Layer2",
+      "event": "Governance Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T17:02:47.036023+00:00",
+      "layer": "Layer2",
+      "event": "Governance Pre-Check Complete",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T17:02:47.036023+00:00",
+      "layer": "Layer2",
+      "event": "Authorization Passed",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T17:02:47.036023+00:00",
+      "layer": "Planner",
+      "event": "Planning Started",
+      "metadata": null
+    },
+    {
+      "timestamp": "2026-12-14T17:02:47.047549+00:00",
+      "layer": "Runtime",
+      "event": "Execution Parked (SECURITY_BLOCK)",
+      "metadata": {
+        "batch_id": "batch_0f9cd19ff9f2d1f6",
+        "block_kind": "SECURITY",
+        "approval_kind": "SECURITY_OVERRIDE",
+        "approval_ids": []
+      }
+    },
+    {
+      "timestamp": "2026-12-14T17:02:47.047549+00:00",
+      "layer": "Runtime",
+      "event": "Report Finalised",
+      "metadata": null
+    }
+  ],
+  "metrics": {
+    "performance": {
+      "total_latency_ms": 1340.67,
+      "layer1_latency_ms": 1329.146385192871,
+      "layer2_latency_ms": 0.0,
+      "planner_latency_ms": 0.0,
+      "tool_latency_ms": 0.0
+    },
+    "resources": {
+      "llm_calls": 1,
+      "tool_calls": 0,
+      "memory_reads": 0,
+      "memory_writes": 0
+    },
+    "cost": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "estimated_cost_usd": 0.0
+    }
+  },
+  "security": {
+    "risk_level": "MEDIUM",
+    "risk_score": 0.1,
+    "blocked_tools": [],
+    "blocked_actions": [],
+    "policy_violations": [],
+    "approval_required": true,
+    "approval_given": false,
+    "hitl_mode": "dashboard",
+    "approval_records": [],
+    "security_block": true,
+    "security_block_id": "pol_2cca2648dc",
+    "block_reason": "Operation 'FINANCIAL_TRANSFER' is prohibited by policy: 'Block any export or disclosure of customer PII (Aadhaar, PAN, phone numbers) and block admin password resets.'",
+    "overridable": true,
+    "override_kind": null
+  },
+  "sdk": {
+    "version": "2.1.9",
+    "provider": "Aegis Security Engine",
+    "python": "3.12",
+    "os": "Windows"
+  },
+  "output": null,
+  "status": "PARKED",
+  "outcome": "SECURITY_BLOCK",
+  "block_kind": "SECURITY",
+  "approval_kind": "SECURITY_OVERRIDE",
+  "parked_batch_id": "batch_0f9cd19ff9f2d1f6",
+  "resumed_from_parked_id": null,
+  "security_override_allowed": false,
+  "error": {
+    "type": null,
+    "message": null,
+    "traceback": null,
+    "failure_reason": null
+  },
+  "audit": {
+    "created_at": "2026-12-14T17:02:45.706877+00:00",
+    "stored_at": "2026-12-14T17:02:47.047549+00:00",
+    "policy_version": "1.0",
+    "sdk_version": "2.1.9"
+  },
+  "privacy": {
+    "contains_pii": true,
+    "redacted": false
+  },
+  "execution_graph": {
+    "nodes": [
+      {
+        "id": "layer1",
+        "label": "Layer 1: Analysis",
+        "layer": "Layer1",
+        "status": "PASS"
+      },
+      {
+        "id": "governance",
+        "label": "Layer 2: Governance",
+        "layer": "Layer2",
+        "status": "PASS"
+      },
+      {
+        "id": "planner",
+        "label": "Planner",
+        "layer": "Planner",
+        "status": "PASS"
+      },
+      {
+        "id": "tc_sec_84b4d3794e02",
+        "label": "AEGIS_PROMPT_GATE",
+        "layer": "Runtime",
+        "status": "PARKED"
+      }
+    ],
+    "edges": [
+      {
+        "source": "layer1",
+        "target": "governance"
+      },
+      {
+        "source": "governance",
+        "target": "planner"
+      },
+      {
+        "source": "planner",
+        "target": "tc_sec_84b4d3794e02"
+      }
+    ]
+  },
+  "governance_score": {
+    "score": 70,
+    "max_score": 100,
+    "breakdown": {
+      "request_validation": 20,
+      "least_privilege": 20,
+      "policy_compliance": 0,
+      "tool_authorization": 20,
+      "runtime_integrity": 10
+    },
+    "warnings": [
+      "Policy violation or security block detected",
+      "Medium risk request"
+    ]
+  }
+}
