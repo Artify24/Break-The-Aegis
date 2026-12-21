@@ -4,4 +4,4 @@ pydantic==2.14.4
 python-dotenv==1.2.4
 openai>=1.0.0
 langchain-openai>=1.0.0
-aegis-security-sdk
+aegis-testing
