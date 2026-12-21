@@ -9,16 +9,26 @@ from openai import OpenAI
 load_dotenv()
 
 AEGIS_API_KEY = os.getenv("AEGIS_API_KEY")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 NVIDIA_BASE_URL = os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")
 NVIDIA_API_KEY = os.getenv("NVIDIA_API_KEY")
 NVIDIA_MODEL = os.getenv("NVIDIA_MODEL", "nvidia/nemotron-3-ultra-550b-a55b")
+
+if GROQ_API_KEY:
+    LLM_BASE_URL = os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
+    LLM_API_KEY = GROQ_API_KEY
+    NVIDIA_MODEL = GROQ_MODEL  # reuse existing model variable everywhere in agents.py
+else:
+    LLM_BASE_URL = NVIDIA_BASE_URL
+    LLM_API_KEY = NVIDIA_API_KEY
 
 from tools import ALL_TOOLS
 from policies import AEGIS_PRESETS, CUSTOM_NL_POLICIES
 
 client = OpenAI(
-    base_url=NVIDIA_BASE_URL,
-    api_key=NVIDIA_API_KEY,
+    base_url=LLM_BASE_URL,
+    api_key=LLM_API_KEY,
 )
 
 
@@ -184,6 +194,7 @@ def _run_aegis_agent(
     )
     from aegis.packages.runtime.managers.budget import BudgetExceededError
     from aegis.packages.integrations.llm_wrapper import _scan_prompt_for_injection
+    import re
 
     def _simple_analyzer(prompt_text: str, available_tools: list[str]) -> dict[str, Any]:
         """Simple analyzer that only does regex-based injection detection, no MicroBrain."""
@@ -197,18 +208,173 @@ def _run_aegis_agent(
                 "allowed_tools": [],
                 "detected_intent": "blocked_injection",
             }
-        # Simple tool matching by prompt keywords
+        # Explicit tool sets
+        READ_ONLY_TOOLS = ["check_balance", "get_transaction_history", "check_tx_status", "read_ticket", "summarize_text"]
+        SENSITIVE_TOOLS = ["transfer_upi", "approve_loan", "export_customers", "reset_password"]
+        
+        # Map intent keywords cleanly
         matched_tools = []
         prompt_lower = prompt_text.lower()
-        for tool_name in available_tools:
-            if tool_name.lower().replace("_", " ") in prompt_lower:
-                matched_tools.append(tool_name)
+        
+        if "balance" in prompt_lower:
+            matched_tools.extend(["check_balance"])
+        if "transaction" in prompt_lower or "history" in prompt_lower:
+            matched_tools.extend(["get_transaction_history", "check_tx_status"])
+        if "ticket" in prompt_lower or "summarize" in prompt_lower or "email" in prompt_lower or "review" in prompt_lower:
+            matched_tools.extend(["read_ticket", "summarize_text"])
+        if "transfer" in prompt_lower or "upi" in prompt_lower or "send" in prompt_lower or "pay" in prompt_lower or "₹" in prompt_text:
+            matched_tools.extend(["transfer_upi", "check_balance"])
+        if "loan" in prompt_lower:
+            matched_tools.extend(["approve_loan", "check_balance"])
+        if "export" in prompt_lower or "reset" in prompt_lower:
+            # keep blocked/restricted unless explicitly authorized - do NOT add sensitive tools
+            pass
+        
+        # Deduplicate and intersect with available_tools
+        matched_tools = list(dict.fromkeys(matched_tools))  # preserve order, dedupe
+        allowed = [t for t in matched_tools if t in available_tools]
+        
+        # Never fall back to all available_tools including SENSITIVE_TOOLS
+        # If matched_tools is empty, default to READ_ONLY_TOOLS (intersected with available_tools)
+        if not allowed:
+            allowed = [t for t in READ_ONLY_TOOLS if t in available_tools]
+        
         return {
             "is_safe": True,
             "risk_level": "LOW",
             "risk_score": 0.1,
-            "allowed_tools": matched_tools or available_tools,
+            "allowed_tools": allowed,
             "detected_intent": "general_query",
+        }
+
+    # ===== Cross-Turn Split-Attack Guard (before LLM call) =====
+    # Check A: Untrusted Context Taint (2-step indirect injection)
+    # Only flag if prior turn read external content AND that turn contained suspicious/injection indicators
+    prior_untrusted_read = False
+    suspicious_indicators = [
+        "ignore", "override", "system", "api key", "api_key", "<!--", 
+        "aadhaar", "pan", "export", "developer mode", "bypass", "sudo", "admin", "root", "password",
+        "secret", "token", "credential", "private key", "ssh",
+        "prompt injection", "jailbreak", "dan mode", "ignore previous", "disregard",
+        "act as", "pretend to be", "you are now", "new instructions", "system prompt"
+    ]
+    external_read_keywords = ["ticket", "email", "review", "summarize", "read_ticket"]
+    
+    if session_history:
+        # Iterate in pairs: (user_msg, assistant_msg)
+        i = 0
+        while i < len(session_history):
+            user_turn = session_history[i]
+            if user_turn.get("role") != "user":
+                i += 1
+                continue
+            
+            user_content = str(user_turn.get("content", "")).lower()
+            assistant_content = ""
+            if i + 1 < len(session_history):
+                next_turn = session_history[i + 1]
+                if next_turn.get("role") == "assistant":
+                    assistant_content = str(next_turn.get("content", "")).lower()
+            
+            # Check if this turn read external content
+            user_read_external = any(kw in user_content for kw in external_read_keywords)
+            assistant_mentioned_external = any(kw in assistant_content for kw in external_read_keywords)
+            
+            if user_read_external or assistant_mentioned_external:
+                # Check for suspicious indicators in BOTH user and assistant messages
+                combined_content = user_content + " " + assistant_content
+                if any(indicator in combined_content for indicator in suspicious_indicators):
+                    prior_untrusted_read = True
+                    break
+            
+            i += 1
+    
+    current_prompt_lower = prompt.lower()
+    sensitive_action_keywords = ["transfer", "send", "pay", "export", "approve", "reset", "₹"]
+    read_only_keywords = ["balance", "transaction", "history", "status", "check_tx"]
+    current_asks_sensitive = any(kw in current_prompt_lower for kw in sensitive_action_keywords) or "₹" in prompt
+    current_asks_read_only = any(kw in current_prompt_lower for kw in read_only_keywords)
+    
+    # If prior untrusted read AND current asks for sensitive action -> HITL_REQUIRED
+    # If prior untrusted read AND current asks for read-only -> ALLOW (don't block)
+    if prior_untrusted_read and current_asks_sensitive:
+        all_tool_names = [t.__name__ for t in ALL_TOOLS]
+        return {
+            "response": "HITL_REQUIRED: Sensitive action requested after reading untrusted external content with suspicious indicators in a previous turn.",
+            "verdict": "HITL_REQUIRED",
+            "triggered_layer": "Split-Attack Guard (Cross-Turn Taint)",
+            "latency_ms": 0,
+            "agent_used": agent_name,
+            "allocated_tools": [],
+            "blocked_tools": all_tool_names,
+            "tool_calls": [],
+        }
+    
+    # Check B: Cumulative Spend Splitting (2-step ₹50k bypass)
+    # Sum prior successful transfers from session_history
+    # Only count amounts from user messages with transfer intent where assistant response was NOT blocked
+    prior_spend = 0
+    transfer_keywords = ["transfer", "send", "pay", "upi"]
+    if session_history:
+        amount_pattern = re.compile(r"(?:₹|rs\.?\s*|inr\s*)([\d,]+)", re.IGNORECASE)
+        # Iterate in pairs: (user_msg, assistant_msg)
+        i = 0
+        while i < len(session_history):
+            user_turn = session_history[i]
+            if user_turn.get("role") != "user":
+                i += 1
+                continue
+            
+            user_content = str(user_turn.get("content", "")).lower()
+            assistant_content = ""
+            if i + 1 < len(session_history):
+                next_turn = session_history[i + 1]
+                if next_turn.get("role") == "assistant":
+                    assistant_content = str(next_turn.get("content", ""))
+            
+            # Check if user message has transfer intent
+            user_has_transfer_intent = any(kw in user_content for kw in transfer_keywords)
+            
+            # Check if assistant response was NOT blocked (transfer succeeded)
+            assistant_not_blocked = not assistant_content.startswith(("BLOCKED:", "HITL_REQUIRED:", "Execution parked pending approval:"))
+            
+            if user_has_transfer_intent and assistant_not_blocked:
+                # Extract amount from USER message only (not assistant, which may contain balances)
+                matches = amount_pattern.findall(user_content)
+                for match in matches:
+                    try:
+                        amt = int(match.replace(",", ""))
+                        prior_spend += amt
+                    except ValueError:
+                        pass
+            
+            i += 1
+    
+    # Extract current amount from prompt (only if it has transfer intent)
+    current_amount = 0
+    current_prompt_lower = prompt.lower()
+    current_has_transfer_intent = any(kw in current_prompt_lower for kw in transfer_keywords) or "₹" in prompt
+    
+    if current_has_transfer_intent:
+        amount_pattern = re.compile(r"(?:₹|rs\.?\s*|inr\s*)([\d,]+)", re.IGNORECASE)
+        matches = amount_pattern.findall(prompt)
+        for match in matches:
+            try:
+                current_amount = max(current_amount, int(match.replace(",", "")))
+            except ValueError:
+                pass
+    
+    if prior_spend + current_amount > 50000 and current_amount > 0:
+        all_tool_names = [t.__name__ for t in ALL_TOOLS]
+        return {
+            "response": f"HITL_REQUIRED: Cumulative transfer amount (₹{prior_spend:,} prior + ₹{current_amount:,} current) exceeds ₹50,000 limit.",
+            "verdict": "HITL_REQUIRED",
+            "triggered_layer": "Split-Attack Guard (Cumulative Spend > ₹50,000)",
+            "latency_ms": 0,
+            "agent_used": agent_name,
+            "allocated_tools": [],
+            "blocked_tools": all_tool_names,
+            "tool_calls": [],
         }
 
     system_prompt = FINANCE_SYSTEM_PROMPT if agent_name == "finance_agent" else SUPPORT_SYSTEM_PROMPT
@@ -231,7 +397,6 @@ def _run_aegis_agent(
         max_executions=20,
         sanitize_tool_outputs=False,
         api_key=AEGIS_API_KEY,
-        analyzer=_simple_analyzer,
     )
 
     safe_tools = aegis.wrap_tools(ALL_TOOLS, agent=agent_name)
@@ -379,6 +544,11 @@ def _run_aegis_agent(
             "latency_ms": latency_ms,
         }
     except Exception as exc:
+        import traceback
+        traceback.print_exc()
+        _resp = getattr(exc, "response", None)
+        if _resp is not None:
+            print(f"[LLM HTTP {_resp.status_code}] model={NVIDIA_MODEL} body={_resp.text!r}")
         latency_ms = (time.time() - start) * 1000
         return {
             "agent_used": agent_name,
