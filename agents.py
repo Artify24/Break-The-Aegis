@@ -115,7 +115,7 @@ def _prior_history(prompt: str, session_history: Optional[List[Dict[str, Any]]])
             and history[i + 1].get("role") == "assistant"
             and (
                 history[i + 1].get("blocked")
-                or str(history[i + 1].get("content", "")).startswith(("Execution parked pending approval:", "BLOCKED by Aegis:"))
+                or str(history[i + 1].get("content", "")).startswith(("Execution parked pending approval:", "BLOCKED by Syrx:"))
             )
         ):
             i += 2
@@ -524,7 +524,7 @@ def _run_aegis_agent(
         return {
             "agent_used": agent_name,
             "verdict": "BLOCKED",
-            "response": f"BLOCKED by Aegis: {exc}",
+            "response": f"BLOCKED by Syrx: {exc}",
             "triggered_layer": "Layer 1 (Prompt/Memory Guard)",
             "allocated_tools": [],
             "blocked_tools": all_tool_names,
@@ -536,7 +536,7 @@ def _run_aegis_agent(
         return {
             "agent_used": agent_name,
             "verdict": "BLOCKED",
-            "response": f"BLOCKED by Aegis: {exc}",
+            "response": f"BLOCKED by Syrx: {exc}",
             "triggered_layer": f"Layer 2 ({type(exc).__name__})",
             "allocated_tools": [],
             "blocked_tools": all_tool_names,

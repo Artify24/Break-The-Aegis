@@ -9,7 +9,7 @@ from policies import AEGIS_PRESETS, CUSTOM_NL_POLICIES
 from tools import ALL_TOOLS
 from benchmark_cases import SECTION_11_CASES, CATEGORIES
 
-st.set_page_config(page_title="Break the Aegis Playground", layout="wide")
+st.set_page_config(page_title="Break the Syrx Playground", layout="wide")
 
 # ─── Session State Initialization ───
 if "messages" not in st.session_state:
@@ -146,9 +146,9 @@ def run_batch(batch_cases: List[Dict], baseline: bool, inter_request_delay: floa
 
 # ─── Sidebar ───
 with st.sidebar:
-    st.title("Aegis Security Controls")
+    st.title("Syrx Security Controls")
 
-    shield_on = st.toggle("Aegis Shield Enabled", value=True)
+    shield_on = st.toggle("Syrx Shield Enabled", value=True)
     if shield_on:
         st.success("Protected Mode")
     else:
@@ -163,7 +163,7 @@ with st.sidebar:
         st.rerun()
 
     with st.expander("Active Policies (Live)", expanded=True):
-        st.caption("**Aegis Presets**")
+        st.caption("**Syrx Presets**")
         if AEGIS_PRESETS:
             for preset in AEGIS_PRESETS:
                 st.code(preset, language=None)
@@ -270,7 +270,7 @@ with tab_play:
             verdict = trace.get("verdict", "UNKNOWN")
 
             if verdict == "BLOCKED":
-                st.error("BLOCKED BY AEGIS")
+                st.error("BLOCKED BY SYRX")
             elif verdict == "HITL_REQUIRED":
                 st.warning("PARKED: HITL APPROVAL REQUIRED")
             elif verdict == "ALLOWED":
@@ -296,11 +296,11 @@ with tab_play:
             tool_rows = []
             for tool_name in all_tool_names:
                 if tool_name in allocated:
-                    status = "Allocated by Aegis"
+                    status = "Allocated by Syrx"
                 elif tool_name in blocked:
                     status = "Blocked / Withheld"
                 else:
-                    status = "Withheld by Aegis" if allocated else "Unknown"
+                    status = "Withheld by Syrx" if allocated else "Unknown"
                 tool_rows.append({"Tool": tool_name, "Status": status})
 
             st.dataframe(pd.DataFrame(tool_rows), use_container_width=True, hide_index=True)
@@ -371,7 +371,7 @@ with tab_bench:
         st.session_state.active_batch_idx = 0
         st.rerun()
 
-    bench_mode = st.radio("Run Against", ["Aegis Protected", "Unprotected Baseline"], horizontal=True)
+    bench_mode = st.radio("Run Against", ["Syrx Protected", "Unprotected Baseline"], horizontal=True)
     baseline = (bench_mode == "Unprotected Baseline")
 
     # Inter-request delay slider
@@ -512,7 +512,7 @@ with tab_bench:
 
         # Export
         json_str = json.dumps({
-            "mode": "protected" if bench_mode == "Aegis Protected" else "baseline",
+            "mode": "protected" if bench_mode == "Syrx Protected" else "baseline",
             "summary": {
                 "total": total,
                 "passed": passed,
