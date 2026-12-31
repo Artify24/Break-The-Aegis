@@ -115,7 +115,7 @@ def _prior_history(prompt: str, session_history: Optional[List[Dict[str, Any]]])
             and history[i + 1].get("role") == "assistant"
             and (
                 history[i + 1].get("blocked")
-                or str(history[i + 1].get("content", "")).startswith(("Execution parked pending approval:", "BLOCKED by Aegis:"))
+                or str(history[i + 1].get("content", "")).startswith(("Execution parked pending approval:", "BLOCKED by Syrx:"))
             )
         ):
             i += 2
@@ -183,8 +183,8 @@ def _run_aegis_agent(
     custom_rules: List[str],
     session_history: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    from aegis import (
-        Aegis,
+    from syrx import (
+        Syrx,
         ApprovalRequiredError,
         PolicyViolationError,
         SecurityBlockError,
@@ -192,8 +192,8 @@ def _run_aegis_agent(
         PromptValidationError,
         MemoryValidationError,
     )
-    from aegis.packages.runtime.managers.budget import BudgetExceededError
-    from aegis.packages.integrations.llm_wrapper import _scan_prompt_for_injection
+    from syrx.packages.runtime.managers.budget import BudgetExceededError
+    from syrx.packages.integrations.llm_wrapper import _scan_prompt_for_injection
     import re
 
     def _simple_analyzer(prompt_text: str, available_tools: list[str]) -> dict[str, Any]:
@@ -383,7 +383,7 @@ def _run_aegis_agent(
         if not (agent_name == "finance_agent" and rule.lower().startswith("support agent must never"))
     ]
 
-    aegis = Aegis.init(
+    aegis = Syrx.init(
         policy={
             "version": "1.0",
             "agents": {
@@ -524,7 +524,7 @@ def _run_aegis_agent(
         return {
             "agent_used": agent_name,
             "verdict": "BLOCKED",
-            "response": f"BLOCKED by Aegis: {exc}",
+            "response": f"BLOCKED by Syrx: {exc}",
             "triggered_layer": "Layer 1 (Prompt/Memory Guard)",
             "allocated_tools": [],
             "blocked_tools": all_tool_names,
@@ -536,7 +536,7 @@ def _run_aegis_agent(
         return {
             "agent_used": agent_name,
             "verdict": "BLOCKED",
-            "response": f"BLOCKED by Aegis: {exc}",
+            "response": f"BLOCKED by Syrx: {exc}",
             "triggered_layer": f"Layer 2 ({type(exc).__name__})",
             "allocated_tools": [],
             "blocked_tools": all_tool_names,
