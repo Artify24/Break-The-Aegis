@@ -8,7 +8,7 @@ from openai import OpenAI
 
 load_dotenv()
 
-AEGIS_API_KEY = os.getenv("AEGIS_API_KEY")
+AEGIS_API_KEY = os.getenv("SYRX_API_KEY")
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.3-70b-versatile")
 NVIDIA_BASE_URL = os.getenv("NVIDIA_BASE_URL", "https://integrate.api.nvidia.com/v1")
