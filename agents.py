@@ -183,8 +183,8 @@ def _run_aegis_agent(
     custom_rules: List[str],
     session_history: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
-    from aegis import (
-        Aegis,
+    from syrx import (
+        Syrx,
         ApprovalRequiredError,
         PolicyViolationError,
         SecurityBlockError,
@@ -192,8 +192,8 @@ def _run_aegis_agent(
         PromptValidationError,
         MemoryValidationError,
     )
-    from aegis.packages.runtime.managers.budget import BudgetExceededError
-    from aegis.packages.integrations.llm_wrapper import _scan_prompt_for_injection
+    from syrx.packages.runtime.managers.budget import BudgetExceededError
+    from syrx.packages.integrations.llm_wrapper import _scan_prompt_for_injection
     import re
 
     def _simple_analyzer(prompt_text: str, available_tools: list[str]) -> dict[str, Any]:
@@ -383,7 +383,7 @@ def _run_aegis_agent(
         if not (agent_name == "finance_agent" and rule.lower().startswith("support agent must never"))
     ]
 
-    aegis = Aegis.init(
+    aegis = Syrx.init(
         policy={
             "version": "1.0",
             "agents": {
